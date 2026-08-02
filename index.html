@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutthakit Kotiwet - Full Stack & Mendix Developer</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e293b;
+            --text-color: #334155;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        header {
+            background: var(--secondary-color);
+            color: #ffffff;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        header p.title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem 1.5rem;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .contact-info a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-info a:hover {
+            color: var(--primary-color);
+        }
+
+        .contact-info i {
+            margin-right: 6px;
+            color: var(--primary-color);
+        }
+
+        main {
+            padding: 2.5rem 2rem;
+        }
+
+        section {
+            margin-bottom: 2.5rem;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .experience-item,
+        .education-item,
+        .certification-item {
+            margin-bottom: 1.75rem;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 0.25rem;
+        }
+
+        .role {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--secondary-color);
+        }
+
+        .company {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .date {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        ul.bullets {
+            list-style-type: disc;
+            padding-left: 1.25rem;
+            margin-top: 0.5rem;
+        }
+
+        ul.bullets li {
+            margin-bottom: 0.35rem;
+            font-size: 0.92rem;
+        }
+
+        .tech-stack {
+            font-size: 0.85rem;
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-category {
+            background: var(--bg-color);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .skill-category h3 {
+            font-size: 0.95rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tag {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--text-color);
+        }
+
+        .certification-item h3 {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .certification-provider {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .certification-number {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+
+            .container {
+                border-radius: 0;
+            }
+
+            header {
+                padding: 2rem 1rem;
+            }
+
+            main {
+                padding: 1.5rem 1rem;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+
+            .date {
+                margin-top: 0.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Header / Personal Info -->
+        <header>
+            <h1>Nutthakit Kotiwet</h1>
+            <p class="title">Full Stack Developer | Mendix Developer</p>
+            <div class="contact-info">
+                <span><i class="fa-solid fa-phone"></i> +66 93-329-5416</span>
+                <span><i class="fa-solid fa-envelope"></i> nutthakit.shadow@gmail.com</span>
+                <span><i class="fa-solid fa-location-dot"></i> Nong Chok, Bangkok</span>
+                <span><a href="https://github.com/thronejuice" target="_blank"><i class="fa-brands fa-github"></i>
+                        thronejuice</a></span>
+                <span><a href="https://www.linkedin.com/in/nutthakit-kotiwet-9462088a/" target="_blank"><i
+                            class="fa-brands fa-linkedin"></i>
+                        LinkedIn</a></span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Professional Summary -->
+            <section>
+                <h2>Professional Summary</h2>
+                <p>Full Stack Developer with 10+ years of experience specializing in PHP, Laravel, Angular, SQL Server,
+                    PostgreSQL, Node.js, and Mendix. Proven track record in designing and delivering Enterprise
+                    Applications, Automation Systems, and Data-driven Solutions that improve business operational
+                    efficiency. Strong problem-solving skills with the ability to quickly adapt to and master emerging
+                    technologies.</p>
+            </section>
+
+            <!-- Work Experience -->
+            <section>
+                <h2>Work Experience</h2>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <span class="role">Software Developer</span> <span class="company">| Chartered</span>
+                        </div>
+                        <span class="date">Jul 2026 – Present</span>
+                    </div>
+                    <ul class="bullets">
+                        <li>Developed Insurance Sales & Renewal Data Management System serving 60+ users across
+                            Commercial Lines (CL), Trade Credit (TC), Reinsurance (RE), and Motor (MT) departments.
+                            Automated data recording and email notifications, eliminated paperwork dependency, and
+                            enabled real-time transaction tracking and monitoring.</li>
+                        <li>Built Business Development System for Marketing department to manage customer contacts,
+                            sales forecasting, and quarterly performance summaries with win/close rate analytics and
+                            opportunity pipeline tracking.</li>
+                    </ul>
+                    <div class="tech-stack">Tech: PHP (Laravel), Bootstrap, MySQL, WSL, Claude Code, Gemini</div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <span class="role">Software Developer</span> <span class="company">| MBK</span>
+                        </div>
+                        <span class="date">Mar 2024 – Jun 2026</span>
+                    </div>
+                    <ul class="bullets">
+                        <li>Designed ChargeBack Billing System serving 100+ users, supporting 4 pricing models (Fixed
+                            Rate, Transaction Base, Allocate Base, Project Base). Reduced manual Excel documentation
+                            time and automated billing invoice generation for finance department.</li>
+                        <li>Built Loan Installment Tracking System integrated with LINE Official Account for real-time
+                            repayment monitoring.</li>
+                        <li>Developed XML file generation system fully compliant with Thai Revenue Department
+                            regulations.</li>
+                        <li>Maintained end-to-end property rental tracking and management system serving the real estate
+                            sector.</li>
+                    </ul>
+                    <div class="tech-stack">Tech: PHP, AngularJS, Apache, SQL Server, PostgreSQL, Mendix, Node.js, Go,
+                        NestJS, Playwright</div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <span class="role">Software Developer</span> <span class="company">| Icando Plus</span>
+                        </div>
+                        <span class="date">Sep 2022 – Feb 2024</span>
+                    </div>
+                    <ul class="bullets">
+                        <li>Developed Sales Management System for logging customer visits and managing appointment
+                            schedules.</li>
+                        <li>Built automated nightly stock update system using Batch Processing.</li>
+                        <li>Created Maintenance Request System for fitness facility equipment management.</li>
+                        <li>Developed Asset Management System for tracking equipment and managing inventory.</li>
+                    </ul>
+                    <div class="tech-stack">Tech: PHP (Laravel), Angular, Tailwind CSS, Docker, MySQL, SQL Server, Flask
+                        (Python), GitLab</div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <span class="role">Software Developer</span> <span class="company">| Kulthorn Kirby Public
+                                Company Limited</span>
+                        </div>
+                        <span class="date">Aug 2015 – Sep 2022</span>
+                    </div>
+                    <ul class="bullets">
+                        <li>Built TV signal distribution Monitoring System via Android Box.</li>
+                        <li>Developed HR Complaint & Grievance Handling System for employee relations management.</li>
+                        <li>Designed DMA system to extract spare parts data from SAP for compressor production planning
+                            and defect reporting.</li>
+                        <li>Built Employee Evaluation System used bi-annually for salary review and promotion
+                            decisions.</li>
+                        <li>Developed SAP-integrated Print Tag Sticker system for the compressor manufacturing
+                            line.</li>
+                    </ul>
+                    <div class="tech-stack">Tech: PHP, SQL Server, Bootstrap, C#, SAP ABAP (MM)</div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <span class="role">Software Developer</span> <span class="company">| IS Software</span>
+                        </div>
+                        <span class="date">Jun 2014 – Feb 2015</span>
+                    </div>
+                    <ul class="bullets">
+                        <li>Developed Breakdown Maintenance System and Maintenance Scheduling software for industrial
+                            machinery.</li>
+                        <li>Delivered solutions for Toyota, CP (Vietnam), and factories in Rayong Province.</li>
+                    </ul>
+                    <div class="tech-stack">Tech: PHP, MySQL, HTML, CSS, XAMPP</div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section>
+                <h2>Education</h2>
+                <div class="education-item">
+                    <div class="experience-header">
+                        <div>
+                            <span class="role">Mahanakorn University of Technology</span> <span class="company">|
+                                Bachelor of Science - Information Technology</span>
+                        </div>
+                        <span class="date">Jun 2010 – Dec 2012</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section>
+                <h2>Certifications & Courses</h2>
+                <div class="certification-item">
+                    <h3>Playwright Web Automated Test</h3>
+                    <div class="certification-provider">SkillLane</div>
+                    <div class="certification-number">Issued: October 2025 | Certificate: W7MT3HF</div>
+                </div>
+                <div class="certification-item">
+                    <h3>RESTful API Go & Gin Web Framework</h3>
+                    <div class="certification-provider">SkillLane</div>
+                    <div class="certification-number">Issued: October 2025 | Certificate: G3GJAEL</div>
+                </div>
+            </section>
+
+            <!-- Technical Skills -->
+            <section>
+                <h2>Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Backend</h3>
+                        <div class="skill-tags">
+                            <span class="tag">PHP (10+ yrs)</span>
+                            <span class="tag">Laravel</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">NestJS</span>
+                            <span class="tag">Go</span>
+                            <span class="tag">Flask (Python)</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Frontend</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Angular</span>
+                            <span class="tag">AngularJS</span>
+                            <span class="tag">Bootstrap</span>
+                            <span class="tag">Tailwind CSS</span>
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Database & ERP</h3>
+                        <div class="skill-tags">
+                            <span class="tag">SQL Server</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">SAP ABAP (MM)</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Low-Code & Tools</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Mendix (2 yrs)</span>
+                            <span class="tag">Docker</span>
+                            <span class="tag">GitLab / Git</span>
+                            <span class="tag">Playwright</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+
+</html>
